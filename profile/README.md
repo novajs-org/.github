@@ -17,9 +17,18 @@
   <a href="https://www.npmjs.com/package/@nova_js/core"><b>npm</b></a>
 </p>
 
+<p align="center">
+  <a href="https://www.npmjs.com/package/@nova_js/core"><img src="https://img.shields.io/npm/v/@nova_js/core?style=for-the-badge&label=%40nova_js%2Fcore&labelColor=0D1117&color=D08C05" alt="npm version" /></a>
+  <a href="https://github.com/novajs-org/NovaJS"><img src="https://img.shields.io/badge/Source-0D1117?style=for-the-badge&logo=github&logoColor=00FFFF" alt="NovaJS source" /></a>
+  <a href="https://gullstone-light.vercel.app"><img src="https://img.shields.io/badge/Play%20the%20demo%20game-0D1117?style=for-the-badge&logo=threedotjs&logoColor=00FFFF" alt="Play Gullstone Light, a game built with NovaJS" /></a>
+  <a href="https://github.com/novajs-org/novajs-perf"><img src="https://img.shields.io/badge/Benchmarks-0D1117?style=for-the-badge&logo=speedtest&logoColor=00FFFF" alt="NovaJS benchmarks" /></a>
+</p>
+
 ```sh
 npm create novajs@latest my-app
 ```
+
+**What's inside:** signals and stores · streaming SSR and hydration · server functions · typed router · native JSX compiler in Rust
 
 ## How an update works
 
@@ -32,17 +41,35 @@ npm create novajs@latest my-app
 - **Async is part of the graph.** Loading, pending and optimistic states come from the same signals as everything else.
 - **It's small.** A production counter app is about 12 kB gzipped.
 
-## The numbers
+## Results against React 19
 
-Updating a panel of 1,000 live values, median time per frame. Lower is better.
+<table align="center" width="100%">
+  <tr>
+    <td align="center" width="33%"><h2>8.3× faster</h2><sub>updating 1 value in a 1,000-value panel</sub></td>
+    <td align="center" width="33%"><h2>5.8× smaller</h2><sub>counter app: 11.7 kB vs 67.5 kB, gzipped</sub></td>
+    <td align="center" width="33%"><h2>3.3 µs</h2><sub>of CPU per frame inside a live WebGL game</sub></td>
+  </tr>
+</table>
 
-| Values changed per frame | NovaJS | React 19 | NovaJS is |
-| :-- | --: | --: | --: |
-| 1 | **0.030 ms** | 0.250 ms | **8.3× faster** |
-| 100 | **0.070 ms** | 0.370 ms | **5.3× faster** |
-| All 1,000 | **0.340 ms** | 0.825 ms | **2.4× faster** |
+Median time per frame to update the panel, lower is better:
 
-<sub>Each framework's fastest variant, on an Apple M3 in headless Chromium 161, using production builds and no React Compiler. JavaScript time only. <a href="https://github.com/novajs-org/novajs-perf">See the method and run it yourself</a>.</sub>
+| Values changed per frame | NovaJS | React 19 | NovaJS is | Vanilla DOM (the floor) |
+| :-- | --: | --: | --: | --: |
+| 1 | **0.030 ms** | 0.250 ms | **8.3× faster** | 0.010 ms |
+| 100 | **0.070 ms** | 0.370 ms | **5.3× faster** | 0.030 ms |
+| All 1,000 | **0.340 ms** | 0.825 ms | **2.4× faster** | 0.150 ms |
+
+<sub>Each framework's fastest variant. Apple M3, headless Chromium 161, production builds, React without the React Compiler. JavaScript time only. <a href="https://github.com/novajs-org/novajs-perf">Method, raw data and caveats</a>.</sub>
+
+<details>
+<summary><b>See the full benchmark chart</b></summary>
+<br />
+<p align="center">
+  <a href="https://github.com/novajs-org/novajs-perf">
+    <img src="https://raw.githubusercontent.com/novajs-org/novajs-perf/main/images/detail-1-update-cost.png" width="620" alt="Bar chart of update cost per frame for NovaJS, React and vanilla DOM at 1, 100 and 1,000 changed values" />
+  </a>
+</p>
+</details>
 
 ## See it running
 
